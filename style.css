@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+:root {
+    --font-main: 'Inter', -apple-system, BlinkMacMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    
+    /* Vibrant, professional color palette */
+    --color-button-start: #f77062; /* Orange-red for button */
+    --color-button-end: #fe5196;   /* Pink for button */
+
+    --color-text-main: #e0e0e0; /* Light gray for main text on dark background */
+    --color-text-light: #a0a0a0; /* Lighter gray for paragraphs */
+    --color-surface: rgba(255, 255, 255, 0.1); /* Semi-transparent white for glass effect */
+    --color-border-glass: rgba(255, 255, 255, 0.2); /* Lighter border for glass effect */
+    --color-background-dark: #120a3b; /* Deep dark purple for overall background */
+    --color-background-accent: #2c0e5b; /* Slightly lighter dark purple */
+
+    --color-success-bg: rgba(68, 180, 97, 0.2); /* Semi-transparent success */
+    --color-success-text: #66bb6a;
+    --color-error-bg: rgba(239, 83, 80, 0.2); /* Semi-transparent error */
+    --color-error-text: #ef5350;
+
+    --border-radius: 16px; /* Slightly larger radius */
+    --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.3); /* Glassmorphic shadow */
+}
+
+/* Base styling */
+body {
+    font-family: var(--font-main);
+    background: linear-gradient(135deg, var(--color-background-dark) 0%, var(--color-background-accent) 100%);
+    background-attachment: fixed; /* Keep gradient fixed */
+    color: var(--color-text-main);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; /* Prevent scrollbar from background effects */
+    position: relative;
+}
+
+/* Background "hyper" effects */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px); /* Soft blur effect */
+    opacity: 0.6;
+    z-index: -1;
+}
+
+body::before {
+    background: linear-gradient(135deg, #a727ff, #00d9ff); /* Top-left orb */
+    width: 300px;
+    height: 300px;
+    top: -50px;
+    left: -50px;
+    animation: moveLight1 15s infinite alternate;
+}
+
+body::after {
+    background: linear-gradient(135deg, #ff00d9, #ff7a00); /* Bottom-right orb */
+    width: 400px;
+    height: 400px;
+    bottom: -80px;
+    right: -80px;
+    animation: moveLight2 20s infinite alternate-reverse;
+}
+
+@keyframes moveLight1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(50px, 50px) scale(1.1); }
+}
+
+@keyframes moveLight2 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-70px, -70px) scale(0.9); }
+}
+
+
+/* Enhanced Container Card (Glassmorphism) */
+.container {
+    background-color: var(--color-surface); /* Semi-transparent background */
+    backdrop-filter: blur(15px); /* Glass blur effect */
+    border: 1px solid var(--color-border-glass); /* Subtle border */
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-glass); /* Deeper shadow for glass effect */
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    position: relative; /* For the accent line */
+    z-index: 1; /* Ensure container is above background effects */
+}
+
+/* Accent top border - now a gradient line */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-primary-start), var(--color-primary-end));
+    border-top-left-radius: var(--border-radius);
+    border-top-right-radius: var(--border-radius);
+}
+
+
+/* Typography */
+h1 {
+    color: var(--color-text-main);
+    font-size: 32px; /* Slightly larger heading */
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.3); /* Subtle glow */
+}
+
+p {
+    color: var(--color-text-light);
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+/* Form Elements */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Spacing between form elements */
+}
+
+input[type="email"], input[type="text"] {
+    background-color: rgba(255, 255, 255, 0.08); /* Lighter transparency for input */
+    color: var(--color-text-main);
+    padding: 16px 20px; /* More padding */
+    border: 1px solid var(--color-border-glass);
+    border-radius: 12px; /* Smoother input borders */
+    font-size: 17px;
+    font-family: var(--font-main);
+    transition: all 0.3s ease-in-out;
+    outline: none; /* Remove default outline */
+}
+
+input[type="email"]::placeholder, input[type="text"]::placeholder {
+    color: var(--color-text-light);
+    opacity: 0.7;
+}
+
+input[type="email"]:focus, input[type="text"]:focus {
+    border-color: var(--color-primary-end);
+    box-shadow: 0 0 0 3px rgba(237, 243, 252, 0.4); /* Blue focus glow */
+    background-color: rgba(255, 255, 255, 0.15); /* Slightly brighter on focus */
+}
+
+/* Buttons with vibrant gradients */
+button {
+    background: linear-gradient(90deg, var(--color-button-start) 0%, var(--color-button-end) 100%);
+    color: #ffffff;
+    border: none;
+    padding: 18px 25px; /* Larger padding */
+    border-radius: 12px;
+    font-size: 19px;
+    font-weight: 600; /* Slightly bolder */
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(254, 81, 150, 0.3); /* Shadow matching button colors */
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px; /* Subtle spacing */
+}
+
+button:hover {
+    background: linear-gradient(90deg, #ff8c7e 0%, #ff68a7 100%); /* Slightly brighter hover */
+    transform: translateY(-3px) scale(1.02); /* More pronounced lift and scale */
+    box-shadow: 0 12px 25px rgba(254, 81, 150, 0.4);
+}
+
+/* Message Alerts */
+.message {
+    padding: 15px 20px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    font-size: 16px;
+    text-align: left;
+    border: 1px solid transparent;
+    color: var(--color-text-main); /* Ensure text is visible on dark background */
+}
+
+.success {
+    background-color: var(--color-success-bg);
+    border-color: var(--color-success-text);
+    color: var(--color-success-text);
+}
+
+.error {
+    background-color: var(--color-error-bg);
+    border-color: var(--color-error-text);
+    color: var(--color-error-text);
+}
+
+/* Polished Unsubscribe Link */
+.unsubscribe-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: var(--color-text-light);
+    font-size: 15px;
+    text-decoration: none;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.unsubscribe-link:hover {
+    color: var(--color-text-main);
+    transform: translateY(-1px);
+}
+
+/* Underline effect with gradient */
+.unsubscribe-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px; /* Thicker underline */
+    bottom: -6px; /* Lower position */
+    left: 0;
+    background: linear-gradient(90deg, #ff00d9, #00d9ff); /* Gradient underline */
+    transform-origin: bottom right;
+    transition: transform 0.35s ease-out;
+    border-radius: 2px;
+}
+
+.unsubscribe-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* Specific styling for verification code input */
+input[name="code"] {
+    text-align: center;
+    letter-spacing: 5px; /* Spaced out numbers */
+    font-weight: 500;
+    font-size: 24px; /* Larger for easy input */
+}
